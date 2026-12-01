@@ -19,10 +19,10 @@ jobs:
 
       - name: Pack site
         env:
-          GEO_SITE_ORIGIN: ${{ vars.GEO_SITE_ORIGIN }}
+          GEO_SITE_ORIGIN: https://macy-pan.online
         run: |
           node scripts/build-geo.mjs
-          tar -czf site.tar.gz index.html favicon.png favicon.svg robots.txt sitemap.xml llms.txt css js img/logo.png img/products about app articles en products privacy terms downloads/O2Magic.apk
+          tar -czf site.tar.gz index.html favicon.png favicon.svg robots.txt sitemap.xml llms.txt css js img/logo.png img/products about app articles en products privacy terms get downloads/O2Magic.apk
           ls -lh site.tar.gz
 
       - name: Upload site archive
@@ -33,7 +33,7 @@ jobs:
           port: 22
           key: ${{ secrets.DEPLOY_SSH_KEY }}
           timeout: 10m
-          source: site.tar.gz
+          source: site.tar.gz,deploy/nginx/macy-pan.online.conf,scripts/install-o2magic-nginx.sh
           target: /tmp/o2magic-upload
           overwrite: true
 
@@ -47,3 +47,4 @@ jobs:
           command_timeout: 10m
           script: |
             sudo /usr/local/bin/deploy-o2magic /tmp/o2magic-upload/site.tar.gz
+            sudo bash /tmp/o2magic-upload/scripts/install-o2magic-nginx.sh /tmp/o2magic-upload/deploy/nginx/macy-pan.online.conf

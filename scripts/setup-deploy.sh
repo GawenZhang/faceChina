@@ -29,7 +29,7 @@ grep -qxF "$PUB" "$HOME/.ssh/authorized_keys" || printf '%s\n' "$PUB" >> "$HOME/
 
 sudo install -m 755 "$SCRIPT_DIR/deploy-o2magic.sh" /usr/local/bin/deploy-o2magic
 sudo tee /etc/sudoers.d/o2magic-deploy >/dev/null <<'EOF'
-ubuntu ALL=(root) NOPASSWD: /usr/local/bin/deploy-o2magic
+ubuntu ALL=(root) NOPASSWD: /usr/local/bin/deploy-o2magic, /bin/bash /tmp/o2magic-upload/scripts/install-o2magic-nginx.sh /tmp/o2magic-upload/deploy/nginx/macy-pan.online.conf, /usr/bin/bash /tmp/o2magic-upload/scripts/install-o2magic-nginx.sh /tmp/o2magic-upload/deploy/nginx/macy-pan.online.conf
 EOF
 sudo chmod 440 /etc/sudoers.d/o2magic-deploy
 sudo visudo -cf /etc/sudoers.d/o2magic-deploy

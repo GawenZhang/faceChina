@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>下载 O2Magic | MACY-PAN</title>
+  <meta name="description" content="扫描产品上的二维码，iPhone 打开 App Store，安卓手机打开对应的下载。">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#d7f3ee">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://macy-pan.online/get/">
+  <script>
+    (function () {
+      var pick = /(?:\?|&)lang=(zh|en)(?:&|$)/.exec(location.search);
+      var lang = pick ? pick[1] : (navigator.language || "zh").toLowerCase();
+      document.documentElement.lang = lang.indexOf("zh") === 0 ? "zh-CN" : "en";
+    })();
+  </script>
+  <style>
+    :root {
+      --ink: #1c2422;
+      --soft: #6f817b;
+      --mint: #1aa392;
+      --line: #e3efeb;
+      --card: rgba(255, 255, 255, 0.78);
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(90% 50% at 50% -8%, #fbfffe 0%, rgba(251, 255, 254, 0) 70%),
+        linear-gradient(180deg, #f4fbf8 0%, #e7f5f1 100%);
+      color: var(--ink);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    button { font: inherit; cursor: pointer; }
+    ::selection { background: #d5f3ec; color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .stage {
+      width: min(420px, 100%);
+      margin: 0 auto;
+      padding: max(36px, env(safe-area-inset-top)) 24px max(32px, env(safe-area-inset-bottom));
+      text-align: center;
+    }
+    .logo {
+      width: 104px;
+      height: 104px;
+      margin: 8px auto 18px;
+      border-radius: 26px;
+      box-shadow: 0 16px 32px rgba(26, 140, 145, 0.18);
+    }
+    h1 {
+      margin: 0;
+      font-size: 32px;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+    .sub {
+      margin: 8px 0 0;
+      color: var(--soft);
+      font-size: 15px;
+    }
+    .badge {
+      display: inline-flex;
+      margin: 14px 0 0;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #e5f7f1;
+      color: #0c7a58;
+      font-size: 13px;
+      font-weight: 650;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 54px;
+      padding: 0 18px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .btn svg { flex: 0 0 auto; }
+    .btn-dark, .btn-dark:visited { background: #1c2120; color: #fff; }
+    .btn-dark:hover { background: #000; }
+    .btn-light, .btn-light:visited {
+      background: #fff;
+      color: #667872;
+      border: 1px solid #e4eeea;
+    }
+    .btn-light:hover { background: #f7fbfa; }
+    .match {
+      margin: 16px 0 0;
+      color: #5d706a;
+      font-size: 13px;
+    }
+    .tips p[data-emphasis] {
+      margin: 8px -6px 0;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #e7f6f2;
+    }
+    .tips {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      color: #4d5e58;
+      font-size: 13px;
+      line-height: 1.65;
+      text-align: left;
+    }
+    .tips p { margin: 0; }
+    .tips p + p { margin-top: 8px; }
+    .tips strong { color: var(--ink); font-weight: 650; }
+    .tips a { color: var(--mint); }
+    .legal {
+      margin: 16px 0 0;
+      color: #5d706a;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .more { margin: 8px 0 0; font-size: 13px; }
+    .more a, .text-btn { color: var(--mint); text-underline-offset: 3px; }
+    .text-btn {
+      margin-top: 16px;
+      padding: 0;
+      border: 0;
+      background: none;
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: underline;
+    }
+    .label-col { display: none; }
+    .label-stack { width: min(100%, 320px); }
+    .sheet {
+      width: 100%;
+      padding: 22px 22px 16px;
+      background: #fff;
+      border: 1px solid #d7e6e1;
+      border-radius: 18px;
+      text-align: center;
+    }
+    .sheet .mark {
+      margin: 0;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+    .sheet img { width: 100%; margin-top: 8px; }
+    .sheet .name {
+      margin: 4px 0 0;
+      font-size: 26px;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+    .sheet .scan { margin: 6px 0 0; color: #4d5e58; font-size: 15px; }
+    .sheet .url { margin: 8px 0 0; color: var(--ink); font-size: 13px; }
+    .label-col .btn { width: 100%; margin-top: 16px; }
+    .staff {
+      width: 100%;
+      margin: 14px 0 0;
+      color: #4d5e58;
+      font-size: 14px;
+      text-align: left;
+    }
+    @media (max-width: 959px) {
+      body.show-label .label-col {
+        display: flex;
+        justify-content: center;
+        padding: 0 24px max(28px, env(safe-area-inset-bottom));
+      }
+      .staff { display: none; }
+      body.is-desktop .text-btn { display: none; }
+      body.is-desktop .staff { display: block; }
+    }
+    @media (min-width: 960px) {
+      body {
+        display: grid;
+        grid-template-columns: minmax(420px, 1fr) 400px;
+        align-items: center;
+      }
+      .stage { justify-self: end; padding: 48px 36px; }
+      .text-btn { display: none; }
+      .label-col {
+        display: flex;
+        justify-content: center;
+        align-self: stretch;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.35);
+        border-left: 1px solid rgba(255, 255, 255, 0.7);
+      }
+    }
+    @media print {
+      @page { margin: 12mm; }
+      body { display: block !important; background: #fff !important; }
+      .stage, .no-print, .staff { display: none !important; }
+      .label-col { display: block !important; border: 0 !important; background: #fff !important; }
+      .sheet { width: 68mm; padding: 0; border: 0; }
+      .sheet, .sheet p { color: #000; }
+      .sheet img { width: 68mm; height: 68mm; }
+    }
+  </style>
+</head>
+<body>
+<main class="stage" id="main">
+  <img class="logo" src="logo.png" width="104" height="104" alt="O2Magic">
+  <h1>O2Magic</h1>
+  <p class="sub" id="sub">智能氧舱 · 健康数据记录</p>
+  <p class="badge" id="badge">免费下载 · 中国大陆</p>
+  <div class="actions" id="actions">
+    <a class="btn btn-dark" id="ios" href="mailto:xuyun@macy-pan.com">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12.6 8.4c0-1.7 1.4-2.5 1.5-2.6-.8-1.2-2.1-1.3-2.5-1.4-1.1-.1-2.1.6-2.6.6s-1.4-.6-2.3-.6c-1.2 0-2.3.7-2.9 1.8-1.2 2.2-.3 5.4.9 7.1.6.8 1.3 1.8 2.2 1.7.9 0 1.2-.6 2.3-.6s1.4.6 2.3.5c1 0 1.6-.9 2.2-1.7.7-1 .9-1.9 1-2-.1 0-1.8-.7-1.8-2.8zM10.7 3.4c.5-.6.8-1.5.7-2.4-.7.1-1.6.5-2.1 1.1-.5.6-.9 1.5-.8 2.3.8.1 1.6-.4 2.2-1z"/></svg>
+      <span id="ios-label">iPhone / iPad 下载</span>
+    </a>
+    <a class="btn btn-light" id="android" href="../downloads/O2Magic.apk" download="O2Magic.apk">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7.2 8.6h9.6A1.7 1.7 0 0 1 18.5 10.3v5.4a1.7 1.7 0 0 1-1.7 1.7H16v2.1a1 1 0 1 1-2 0v-2.1h-4v2.1a1 1 0 1 1-2 0v-2.1H7.2A1.7 1.7 0 0 1 5.5 15.7v-5.4a1.7 1.7 0 0 1 1.7-1.7zM8.4 7.1 7.3 5.2a.7.7 0 0 1 1.2-.7l1.2 2a6.2 6.2 0 0 1 4.6 0l1.2-2a.7.7 0 1 1 1.2.7l-1.1 1.9A5.6 5.6 0 0 1 17.2 8.6H6.8a5.6 5.6 0 0 1 1.6-1.5zM9.2 12.2a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm5.6 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
+      <span id="android-label">Android 下载</span>
+    </a>
+  </div>
+  <p class="match" id="match">同一台手机扫码即可，页面会自动匹配你的系统</p>
+  <div class="tips">
+    <p id="tip-installed"><strong>已安装过？</strong>直接在 App Store / 应用商店搜索「O2Magic」更新即可。</p>
+    <p id="tip-open"><strong>打不开？</strong>请用手机自带相机或浏览器扫码，微信内需点右上角「在浏览器中打开」。</p>
+    <p id="tip-extra" hidden></p>
+  </div>
+  <p class="legal" id="legal">应用里的结果用于日常自我了解，不能代替医疗机构的诊断、治疗或用药建议。</p>
+  <p class="more"><a id="privacy" href="../privacy/">隐私政策</a></p>
+  <button type="button" class="text-btn no-print" id="show-label" aria-expanded="false" aria-controls="label">打印产品标签</button>
+</main>
+<aside class="label-col" id="label">
+  <div class="label-stack">
+    <div class="sheet">
+      <p class="mark">MACY-PAN</p>
+      <img src="qr.svg" width="640" height="640" alt="https://macy-pan.online/get/">
+      <p class="name">O2Magic</p>
+      <p class="scan">扫码下载<br>Scan to download</p>
+      <p class="url">macy-pan.online/get</p>
+    </div>
+    <button type="button" class="btn btn-dark no-print" id="print" onclick="window.print()">打印标签</button>
+    <p class="staff no-print" id="staff"></p>
+  </div>
+</aside>
+<script src="stores.js"></script>
+<script>
+(function () {
+  var zh = document.documentElement.lang.indexOf("zh") === 0;
+  function t(cn, en) { return zh ? cn : en; }
+  function readStore(value) {
+    var raw = String(value || "").replace(/^\s+|\s+$/g, "");
+    if (!raw) return { href: "", state: "empty" };
+    try {
+      var url = new URL(raw);
+      if (url.protocol === "https:") return { href: url.href, state: "ok" };
+    } catch (err) {}
+    return { href: "", state: "bad" };
+  }
+  function say(id, text) { document.getElementById(id).textContent = text; }
+
+  var cfg = window.O2MAGIC_GET || {};
+  var iosStore = readStore(cfg.ios);
+  var playStore = readStore(cfg.android);
+  var ua = navigator.userAgent || "";
+  var iosDevice = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var androidDevice = !iosDevice && /Android|HarmonyOS|OpenHarmony/i.test(ua);
+  var device = iosDevice ? "ios" : androidDevice ? "android" : "desktop";
+  var inApp = /MicroMessenger|Weibo|QQ\/|AlipayClient|DingTalk|FBAN|FBAV|Instagram|Line\//i.test(ua) || /; wv\)/.test(ua);
+  var huawei = /HarmonyOS|OpenHarmony|HUAWEI|HuaweiBrowser|HONOR/i.test(ua);
+  var apk = "../downloads/O2Magic.apk";
+
+  var iosLink = document.getElementById("ios");
+  var androidLink = document.getElementById("android");
+  var extra = document.getElementById("tip-extra");
+  var showLabel = document.getElementById("show-label");
+
+  document.title = t("下载 O2Magic | MACY-PAN", "Download O2Magic | MACY-PAN");
+  say("sub", t("智能氧舱 · 健康数据记录", "Home chamber · records stay on this phone"));
+  say("badge", t("免费下载 · 中国大陆", "Free download"));
+  say("ios-label", t("iPhone / iPad 下载", "Download for iPhone / iPad"));
+  say("android-label", t("Android 下载", "Download for Android"));
+  say("match", t("同一台手机扫码即可，页面会自动匹配你的系统", "Scan with this phone. The page matches the system."));
+  document.getElementById("tip-installed").innerHTML = t(
+    "<strong>已安装过？</strong>直接在 App Store / 应用商店搜索「O2Magic」更新即可。",
+    "<strong>Already installed?</strong> Search “O2Magic” in the App Store or your app store to update."
+  );
+  document.getElementById("tip-open").innerHTML = t(
+    "<strong>打不开？</strong>请用手机自带相机或浏览器扫码，微信内需点右上角「在浏览器中打开」。",
+    "<strong>Won’t open?</strong> Use the phone camera or browser. In WeChat, choose Open in Browser."
+  );
+  say("legal", t(
+    "应用里的结果用于日常自我了解，不能代替医疗机构的诊断、治疗或用药建议。",
+    "Results in the app are for everyday self-reference. They are not a diagnosis, treatment or medication advice."
+  ));
+  say("privacy", t("隐私政策", "Privacy policy"));
+  say("show-label", t("打印产品标签", "Print the product label"));
+  say("print", t("打印标签", "Print label"));
+
+  function storeLine(name, result) {
+    if (result.state === "ok") return name + t(" 已填写", " is set");
+    if (result.state === "bad") return name + t(" 需要以 https:// 开头", " must start with https://");
+    return name + t(" 未填写", " is empty");
+  }
+  say("staff", t(
+    "商店地址写在 get/stores.js。" + storeLine("App Store", iosStore) + "，" + storeLine("Google Play", playStore) + "。改地址后，已经贴上的二维码不用重印。",
+    "Store links live in get/stores.js. " + storeLine("App Store", iosStore) + ". " + storeLine("Google Play", playStore) + ". Printed codes keep working when those links change."
+  ));
+
+  function paint(link, href, dark, order, downloadName) {
+    link.href = href;
+    link.className = dark ? "btn btn-dark" : "btn btn-light";
+    link.style.order = String(order);
+    if (downloadName) link.setAttribute("download", downloadName);
+    else link.removeAttribute("download");
+  }
+
+  var iosHref = iosStore.href || "mailto:xuyun@macy-pan.com";
+  var androidDirect = !playStore.href || huawei;
+  var androidHref = androidDirect ? apk : playStore.href;
+  var iosFirst = device !== "android";
+
+  paint(iosLink, iosHref, iosFirst, iosFirst ? 0 : 1, "");
+  paint(androidLink, androidHref, !iosFirst, iosFirst ? 1 : 0, androidDirect ? "O2Magic.apk" : "");
+
+  if (device === "ios" && !iosStore.href) {
+    extra.hidden = false;
+    extra.innerHTML = t(
+      "<strong>iPhone：</strong>App Store 地址还未写好，这个按钮会打开邮箱。也可以先用安卓手机下载。",
+      "<strong>iPhone:</strong> The App Store link is not ready, so this button opens email. An Android phone can download the package."
+    );
+  } else if (device === "android" && androidDirect && playStore.href && huawei) {
+    extra.hidden = false;
+    extra.innerHTML = t(
+      "<strong>这台手机</strong>请直接安装本站的安装包。也可以打开 <a href=\"" + playStore.href + "\">Google Play</a>。",
+      "<strong>This phone</strong> should install the package from this site. <a href=\"" + playStore.href + "\">Google Play</a> is also listed."
+    );
+  } else if (device === "android" && playStore.href) {
+    extra.hidden = false;
+    extra.innerHTML = t(
+      "没有 Google Play 时，<a href=\"" + apk + "\" download=\"O2Magic.apk\">下载 Android 安装包</a>。版本日期 2026-11-06。",
+      "If this phone has no Google Play, <a href=\"" + apk + "\" download=\"O2Magic.apk\">download the Android package</a>. Package date 2026-11-06."
+    );
+  }
+
+  if (inApp) document.getElementById("tip-open").setAttribute("data-emphasis", "true");
+  if (device === "desktop") document.body.classList.add("is-desktop", "show-label");
+
+  showLabel.addEventListener("click", function () {
+    var open = document.body.classList.toggle("show-label");
+    showLabel.setAttribute("aria-expanded", open ? "true" : "false");
+    say("show-label", open ? t("收起标签", "Hide the label") : t("打印产品标签", "Print the product label"));
+  });
+})();
+</script>
+</body>
+</html>
