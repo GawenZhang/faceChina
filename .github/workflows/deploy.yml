@@ -7,7 +7,7 @@ on:
 
 concurrency:
   group: deploy-www
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   deploy:
@@ -25,26 +25,31 @@ jobs:
           tar -czf site.tar.gz index.html favicon.png favicon.svg robots.txt sitemap.xml llms.txt css js img/logo.png img/products about app articles en products privacy terms get downloads/O2Magic.apk
           ls -lh site.tar.gz
 
-      - name: Upload site archive
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: 110.40.173.15
-          username: ubuntu
-          port: 22
-          key: ${{ secrets.DEPLOY_SSH_KEY }}
-          timeout: 10m
-          source: site.tar.gz,deploy/nginx/macy-pan.online.conf,scripts/install-o2magic-nginx.sh
-          target: /tmp/o2magic-upload
-          overwrite: true
-
-      - name: Publish site
-        uses: appleboy/ssh-action@v1.2.2
-        with:
-          host: 110.40.173.15
-          username: ubuntu
-          port: 22
-          key: ${{ secrets.DEPLOY_SSH_KEY }}
-          command_timeout: 10m
-          script: |
-            sudo /usr/local/bin/deploy-o2magic /tmp/o2magic-upload/site.tar.gz
-            sudo bash /tmp/o2magic-upload/scripts/install-o2magic-nginx.sh /tmp/o2magic-upload/deploy/nginx/macy-pan.online.conf
+      - name: Upload and publish
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          export RSYNC_RSH="ssh -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=8"
+          host="ubuntu@110.40.173.15"
+          remote="/tmp/o2magic-upload"
+          ok=0
+          for attempt in 1 2 3 4; do
+            echo "upload attempt ${attempt}"
+            if ssh -i "$HOME/.ssh/deploy_key" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 \
+                "$host" "mkdir -p ${remote}/deploy/nginx ${remote}/scripts" \
+              && rsync -a --partial --info=progress2 site.tar.gz "$host:${remote}/site.tar.gz" \
+              && rsync -a deploy/nginx/macy-pan.online.conf "$host:${remote}/deploy/nginx/macy-pan.online.conf" \
+              && rsync -a scripts/install-o2magic-nginx.sh "$host:${remote}/scripts/install-o2magic-nginx.sh" \
+              && ssh -i "$HOME/.ssh/deploy_key" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o ServerAliveInterval=15 \
+                "$host" "sudo /usr/local/bin/deploy-o2magic ${remote}/site.tar.gz && sudo bash ${remote}/scripts/install-o2magic-nginx.sh ${remote}/deploy/nginx/macy-pan.online.conf"; then
+              ok=1
+              break
+            fi
+            echo "attempt ${attempt} failed, waiting before retry"
+            sleep 20
+          done
+          test "$ok" = 1
