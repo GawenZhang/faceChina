@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>下载 O2Magic | MACY-PAN</title>
-  <meta name="description" content="扫描产品上的二维码，按所在地区打开 O2Magic 的 App Store 页面。">
+  <meta name="description" content="扫描产品上的二维码，iPhone 打开对应地区的 App Store，Android 打开 Google Play 或下载安装包。">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#d7f3ee">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -283,10 +283,17 @@
       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12.6 8.4c0-1.7 1.4-2.5 1.5-2.6-.8-1.2-2.1-1.3-2.5-1.4-1.1-.1-2.1.6-2.6.6s-1.4-.6-2.3-.6c-1.2 0-2.3.7-2.9 1.8-1.2 2.2-.3 5.4.9 7.1.6.8 1.3 1.8 2.2 1.7.9 0 1.2-.6 2.3-.6s1.4.6 2.3.5c1 0 1.6-.9 2.2-1.7.7-1 .9-1.9 1-2-.1 0-1.8-.7-1.8-2.8zM10.7 3.4c.5-.6.8-1.5.7-2.4-.7.1-1.6.5-2.1 1.1-.5.6-.9 1.5-.8 2.3.8.1 1.6-.4 2.2-1z"/></svg>
       <span id="ios-label">iPhone / iPad 下载</span>
     </a>
-    <button type="button" class="btn is-soon" id="android">Android 版即将上线</button>
+    <a class="btn btn-light" id="play" href="https://play.google.com/store/apps/details?id=com.baobang.oxygenapp">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 4.2v15.6c0 .7.8 1.1 1.4.7l12.2-7.8c.6-.4.6-1.2 0-1.6L7.4 3.5C6.8 3.1 6 3.5 6 4.2z"/></svg>
+      <span id="play-label">Google Play 下载</span>
+    </a>
+    <a class="btn btn-light" id="apk" href="../downloads/O2Magic.apk" download="O2Magic.apk">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7.2 8.6h9.6A1.7 1.7 0 0 1 18.5 10.3v5.4a1.7 1.7 0 0 1-1.7 1.7H16v2.1a1 1 0 1 1-2 0v-2.1h-4v2.1a1 1 0 1 1-2 0v-2.1H7.2A1.7 1.7 0 0 1 5.5 15.7v-5.4a1.7 1.7 0 0 1 1.7-1.7zM8.4 7.1 7.3 5.2a.7.7 0 0 1 1.2-.7l1.2 2a6.2 6.2 0 0 1 4.6 0l1.2-2a.7.7 0 1 1 1.2.7l-1.1 1.9A5.6 5.6 0 0 1 17.2 8.6H6.8a5.6 5.6 0 0 1 1.6-1.5zM9.2 12.2a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm5.6 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
+      <span id="apk-label">Android 安装包 · 2026-11-26</span>
+    </a>
   </div>
   <p class="fallback" id="fallback" hidden>如果没有自动打开，请点此备用链接：<a id="fallback-link" href="https://apps.apple.com/cn/app/o2magic/id6802198845">App Store</a></p>
-  <p class="match" id="match">iPhone 会打开对应地区的 App Store。Android 版即将上线。</p>
+  <p class="match" id="match">同一台手机扫码即可，页面会按系统把对应下载放在最上面。</p>
   <div class="tips">
     <p id="tip-installed"><strong>已安装过？</strong>直接在 App Store / 应用商店搜索「O2Magic」更新即可。</p>
     <p id="tip-open"><strong>打不开？</strong>请用手机自带相机或浏览器扫码，微信内需点右上角「在浏览器中打开」。</p>
@@ -352,7 +359,8 @@
   var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var isAndroid = !isIOS && /android|harmonyos|openharmony/i.test(ua);
   var iosLink = document.getElementById("ios");
-  var androidBtn = document.getElementById("android");
+  var playLink = document.getElementById("play");
+  var apkLink = document.getElementById("apk");
   var regionName = document.getElementById("region-name");
   var regionNote = document.getElementById("region-note");
   var regionSelect = document.getElementById("region-select");
@@ -367,10 +375,11 @@
   say("sub", t("智能氧舱 · 健康数据记录", "Home chamber · records stay on this phone"));
   say("badge", t("免费下载 · 中国大陆", "Free download"));
   say("ios-label", t("iPhone / iPad 下载", "Download for iPhone / iPad"));
-  say("android", t("Android 版即将上线", "Android version coming soon"));
+  say("play-label", t("Google Play 下载", "Google Play"));
+  say("apk-label", t("Android 安装包 · 2026-11-26", "Android package · 2026-11-26"));
   say("match", t(
-    "iPhone 会打开对应地区的 App Store。Android 版即将上线。",
-    "iPhone opens the App Store for this region. The Android version is coming soon."
+    "同一台手机扫码即可，页面会按系统把对应下载放在最上面。",
+    "Scan with this phone. The matching download moves to the top."
   ));
   say("region-row", "");
   document.getElementById("region-row").appendChild(document.createTextNode(t("当前识别地区：", "Detected region: ")));
@@ -534,7 +543,26 @@
     regionSelect.appendChild(option);
   });
   if (isWeChat) mask.hidden = false;
-  if (isAndroid) androidBtn.classList.add("is-soon");
+  function place(link, order, dark) {
+    link.style.order = String(order);
+    link.className = dark ? "btn btn-dark" : "btn btn-light";
+  }
+  if (isAndroid) {
+    place(playLink, 0, true);
+    place(apkLink, 1, false);
+    place(iosLink, 2, false);
+  } else {
+    place(iosLink, 0, true);
+    place(playLink, 1, false);
+    place(apkLink, 2, false);
+  }
+  function showWeChat(event) {
+    if (!isWeChat) return;
+    event.preventDefault();
+    mask.hidden = false;
+  }
+  playLink.addEventListener("click", showWeChat);
+  apkLink.addEventListener("click", showWeChat);
 
   iosLink.addEventListener("click", function (event) {
     if (isWeChat) {
@@ -564,9 +592,6 @@
       clearWatch();
       showFallback(httpsUrl);
     }
-  });
-  androidBtn.addEventListener("click", function () {
-    androidBtn.textContent = t("Android 版即将上线", "Android version coming soon");
   });
   regionSelect.addEventListener("change", function () {
     var sf = regionSelect.value;
