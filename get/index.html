@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>下载 O2Magic | MACY-PAN</title>
-  <meta name="description" content="扫描产品上的二维码，iPhone 打开 App Store，安卓手机打开对应的下载。">
+  <meta name="description" content="扫描产品上的二维码，按所在地区打开 O2Magic 的 App Store 页面。">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#d7f3ee">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -77,6 +77,28 @@
       font-size: 13px;
       font-weight: 650;
     }
+    .region-row {
+      margin: 16px 0 0;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .region-row select {
+      display: block;
+      width: 100%;
+      min-height: 44px;
+      margin-top: 8px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .region-note, .fallback {
+      margin: 10px 0 0;
+      color: #0c7a58;
+      font-size: 13px;
+    }
+    .fallback a { color: var(--mint); overflow-wrap: anywhere; }
     .actions {
       display: flex;
       flex-direction: column;
@@ -88,8 +110,10 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      width: 100%;
       min-height: 54px;
       padding: 0 18px;
+      border: 0;
       border-radius: 14px;
       font-size: 16px;
       font-weight: 650;
@@ -104,6 +128,11 @@
       border: 1px solid #e4eeea;
     }
     .btn-light:hover { background: #f7fbfa; }
+    .btn.is-soon, .btn.is-soon:hover {
+      background: #e7eeeb;
+      color: #7d908a;
+      border-color: transparent;
+    }
     .match {
       margin: 16px 0 0;
       color: #5d706a;
@@ -146,6 +175,24 @@
       font-size: 14px;
       font-weight: 650;
       text-decoration: underline;
+    }
+    .mask {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      background: #f4fbf8;
+      text-align: center;
+    }
+    .mask strong {
+      display: block;
+      max-width: 12em;
+      font-size: 28px;
+      line-height: 1.35;
+      letter-spacing: -0.03em;
     }
     .label-col { display: none; }
     .label-stack { width: min(100%, 320px); }
@@ -212,7 +259,7 @@
     @media print {
       @page { margin: 12mm; }
       body { display: block !important; background: #fff !important; }
-      .stage, .no-print, .staff { display: none !important; }
+      .stage, .no-print, .staff, .mask { display: none !important; }
       .label-col { display: block !important; border: 0 !important; background: #fff !important; }
       .sheet { width: 68mm; padding: 0; border: 0; }
       .sheet, .sheet p { color: #000; }
@@ -225,22 +272,24 @@
   <img class="logo" src="logo.png" width="104" height="104" alt="O2Magic">
   <h1>O2Magic</h1>
   <p class="sub" id="sub">智能氧舱 · 健康数据记录</p>
+  <p class="region-row" id="region-row">当前识别地区：<span id="region-name">中国</span></p>
+  <label class="region-row" for="region-select">手动切换地区
+    <select id="region-select"></select>
+  </label>
+  <p class="region-note" id="region-note" hidden>当前地区暂未上架，已为你切换至美国区</p>
   <p class="badge" id="badge">免费下载 · 中国大陆</p>
   <div class="actions" id="actions">
-    <a class="btn btn-dark" id="ios" href="mailto:xuyun@macy-pan.com">
+    <a class="btn btn-dark" id="ios" href="https://apps.apple.com/cn/app/o2magic/id6802198845">
       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12.6 8.4c0-1.7 1.4-2.5 1.5-2.6-.8-1.2-2.1-1.3-2.5-1.4-1.1-.1-2.1.6-2.6.6s-1.4-.6-2.3-.6c-1.2 0-2.3.7-2.9 1.8-1.2 2.2-.3 5.4.9 7.1.6.8 1.3 1.8 2.2 1.7.9 0 1.2-.6 2.3-.6s1.4.6 2.3.5c1 0 1.6-.9 2.2-1.7.7-1 .9-1.9 1-2-.1 0-1.8-.7-1.8-2.8zM10.7 3.4c.5-.6.8-1.5.7-2.4-.7.1-1.6.5-2.1 1.1-.5.6-.9 1.5-.8 2.3.8.1 1.6-.4 2.2-1z"/></svg>
       <span id="ios-label">iPhone / iPad 下载</span>
     </a>
-    <a class="btn btn-light" id="android" href="../downloads/O2Magic.apk" download="O2Magic.apk">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7.2 8.6h9.6A1.7 1.7 0 0 1 18.5 10.3v5.4a1.7 1.7 0 0 1-1.7 1.7H16v2.1a1 1 0 1 1-2 0v-2.1h-4v2.1a1 1 0 1 1-2 0v-2.1H7.2A1.7 1.7 0 0 1 5.5 15.7v-5.4a1.7 1.7 0 0 1 1.7-1.7zM8.4 7.1 7.3 5.2a.7.7 0 0 1 1.2-.7l1.2 2a6.2 6.2 0 0 1 4.6 0l1.2-2a.7.7 0 1 1 1.2.7l-1.1 1.9A5.6 5.6 0 0 1 17.2 8.6H6.8a5.6 5.6 0 0 1 1.6-1.5zM9.2 12.2a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm5.6 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
-      <span id="android-label">Android 下载</span>
-    </a>
+    <button type="button" class="btn is-soon" id="android">Android 版即将上线</button>
   </div>
-  <p class="match" id="match">同一台手机扫码即可，页面会自动匹配你的系统</p>
+  <p class="fallback" id="fallback" hidden>如果没有自动打开，请点此备用链接：<a id="fallback-link" href="https://apps.apple.com/cn/app/o2magic/id6802198845">App Store</a></p>
+  <p class="match" id="match">iPhone 会打开对应地区的 App Store。Android 版即将上线。</p>
   <div class="tips">
     <p id="tip-installed"><strong>已安装过？</strong>直接在 App Store / 应用商店搜索「O2Magic」更新即可。</p>
     <p id="tip-open"><strong>打不开？</strong>请用手机自带相机或浏览器扫码，微信内需点右上角「在浏览器中打开」。</p>
-    <p id="tip-extra" hidden></p>
   </div>
   <p class="legal" id="legal">应用里的结果用于日常自我了解，不能代替医疗机构的诊断、治疗或用药建议。</p>
   <p class="more"><a id="privacy" href="../privacy/">隐私政策</a></p>
@@ -259,51 +308,82 @@
     <p class="staff no-print" id="staff"></p>
   </div>
 </aside>
-<script src="stores.js"></script>
+<div class="mask" id="wechat-mask" hidden>
+  <p><strong>点右上角 → 在浏览器中打开</strong></p>
+</div>
 <script>
 (function () {
+  var APP_ID = "6802198845";
+  var STORE_KEY = "o2magic-storefront";
+  var ALLOW = { cn:1, us:1, gb:1, ca:1, au:1, de:1, fr:1, nl:1, jp:1, kr:1, hk:1, tw:1, sg:1, my:1, th:1, id:1, ph:1, in:1, ae:1, sa:1, br:1, mx:1, ru:1 };
+  var SPECIAL = { CN: "cn", TW: "tw", HK: "hk", MO: "hk", GB: "gb" };
+  var REGIONS = [
+    ["cn", "中国", "China"],
+    ["us", "美国", "United States"],
+    ["gb", "英国", "United Kingdom"],
+    ["ca", "加拿大", "Canada"],
+    ["au", "澳大利亚", "Australia"],
+    ["de", "德国", "Germany"],
+    ["fr", "法国", "France"],
+    ["nl", "荷兰", "Netherlands"],
+    ["jp", "日本", "Japan"],
+    ["kr", "韩国", "South Korea"],
+    ["hk", "中国香港", "Hong Kong"],
+    ["tw", "中国台湾", "Taiwan"],
+    ["sg", "新加坡", "Singapore"],
+    ["my", "马来西亚", "Malaysia"],
+    ["th", "泰国", "Thailand"],
+    ["id", "印度尼西亚", "Indonesia"],
+    ["ph", "菲律宾", "Philippines"],
+    ["in", "印度", "India"],
+    ["ae", "阿联酋", "United Arab Emirates"],
+    ["sa", "沙特阿拉伯", "Saudi Arabia"],
+    ["br", "巴西", "Brazil"],
+    ["mx", "墨西哥", "Mexico"],
+    ["ru", "俄罗斯", "Russia"]
+  ];
+
   var zh = document.documentElement.lang.indexOf("zh") === 0;
   function t(cn, en) { return zh ? cn : en; }
-  function readStore(value) {
-    var raw = String(value || "").replace(/^\s+|\s+$/g, "");
-    if (!raw) return { href: "", state: "empty" };
-    try {
-      var url = new URL(raw);
-      if (url.protocol === "https:") return { href: url.href, state: "ok" };
-    } catch (err) {}
-    return { href: "", state: "bad" };
-  }
   function say(id, text) { document.getElementById(id).textContent = text; }
 
-  var cfg = window.O2MAGIC_GET || {};
-  var iosStore = readStore(cfg.ios);
-  var playStore = readStore(cfg.android);
   var ua = navigator.userAgent || "";
-  var iosDevice = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  var androidDevice = !iosDevice && /Android|HarmonyOS|OpenHarmony/i.test(ua);
-  var device = iosDevice ? "ios" : androidDevice ? "android" : "desktop";
-  var inApp = /MicroMessenger|Weibo|QQ\/|AlipayClient|DingTalk|FBAN|FBAV|Instagram|Line\//i.test(ua) || /; wv\)/.test(ua);
-  var huawei = /HarmonyOS|OpenHarmony|HUAWEI|HuaweiBrowser|HONOR/i.test(ua);
-  var apk = "../downloads/O2Magic.apk";
-
+  var isWeChat = /micromessenger/i.test(ua);
+  var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isAndroid = !isIOS && /android|harmonyos|openharmony/i.test(ua);
   var iosLink = document.getElementById("ios");
-  var androidLink = document.getElementById("android");
-  var extra = document.getElementById("tip-extra");
-  var showLabel = document.getElementById("show-label");
+  var androidBtn = document.getElementById("android");
+  var regionName = document.getElementById("region-name");
+  var regionNote = document.getElementById("region-note");
+  var regionSelect = document.getElementById("region-select");
+  var fallback = document.getElementById("fallback");
+  var fallbackLink = document.getElementById("fallback-link");
+  var mask = document.getElementById("wechat-mask");
+  var currentUrl = "https://apps.apple.com/cn/app/o2magic/id" + APP_ID;
+  var redirectTimer = 0;
+  var redirected = false;
 
   document.title = t("下载 O2Magic | MACY-PAN", "Download O2Magic | MACY-PAN");
   say("sub", t("智能氧舱 · 健康数据记录", "Home chamber · records stay on this phone"));
   say("badge", t("免费下载 · 中国大陆", "Free download"));
   say("ios-label", t("iPhone / iPad 下载", "Download for iPhone / iPad"));
-  say("android-label", t("Android 下载", "Download for Android"));
-  say("match", t("同一台手机扫码即可，页面会自动匹配你的系统", "Scan with this phone. The page matches the system."));
+  say("android", t("Android 版即将上线", "Android version coming soon"));
+  say("match", t(
+    "iPhone 会打开对应地区的 App Store。Android 版即将上线。",
+    "iPhone opens the App Store for this region. The Android version is coming soon."
+  ));
+  say("region-row", "");
+  document.getElementById("region-row").appendChild(document.createTextNode(t("当前识别地区：", "Detected region: ")));
+  document.getElementById("region-row").appendChild(regionName);
+  regionSelect.parentNode.firstChild.textContent = t("手动切换地区", "Choose a region");
+  say("region-note", t("当前地区暂未上架，已为你切换至美国区", "This region is not available yet. Switched to the United States store."));
   document.getElementById("tip-installed").innerHTML = t(
     "<strong>已安装过？</strong>直接在 App Store / 应用商店搜索「O2Magic」更新即可。",
-    "<strong>Already installed?</strong> Search “O2Magic” in the App Store or your app store to update."
+    "<strong>Already installed?</strong> Search “O2Magic” in the App Store to update."
   );
   document.getElementById("tip-open").innerHTML = t(
     "<strong>打不开？</strong>请用手机自带相机或浏览器扫码，微信内需点右上角「在浏览器中打开」。",
-    "<strong>Won’t open?</strong> Use the phone camera or browser. In WeChat, choose Open in Browser."
+    "<strong>Won’t open?</strong> Use the phone camera or browser. In WeChat, tap the top-right corner and choose Open in Browser."
   );
   say("legal", t(
     "应用里的结果用于日常自我了解，不能代替医疗机构的诊断、治疗或用药建议。",
@@ -312,61 +392,212 @@
   say("privacy", t("隐私政策", "Privacy policy"));
   say("show-label", t("打印产品标签", "Print the product label"));
   say("print", t("打印标签", "Print label"));
-
-  function storeLine(name, result) {
-    if (result.state === "ok") return name + t(" 已填写", " is set");
-    if (result.state === "bad") return name + t(" 需要以 https:// 开头", " must start with https://");
-    return name + t(" 未填写", " is empty");
-  }
   say("staff", t(
-    "商店地址写在 get/stores.js。" + storeLine("App Store", iosStore) + "，" + storeLine("Google Play", playStore) + "。改地址后，已经贴上的二维码不用重印。",
-    "Store links live in get/stores.js. " + storeLine("App Store", iosStore) + ". " + storeLine("Google Play", playStore) + ". Printed codes keep working when those links change."
+    "二维码固定指向这个页面。访客的地区在页面上识别，也可以手动切换。已经贴上的二维码不用重印。",
+    "The QR code always opens this page. The store region is detected here and can be changed by hand. Printed codes do not need reprinting."
   ));
+  if (!isIOS && !isAndroid) document.body.classList.add("is-desktop", "show-label");
 
-  function paint(link, href, dark, order, downloadName) {
-    link.href = href;
-    link.className = dark ? "btn btn-dark" : "btn btn-light";
-    link.style.order = String(order);
-    if (downloadName) link.setAttribute("download", downloadName);
-    else link.removeAttribute("download");
+  function regionLabel(sf) {
+    for (var i = 0; i < REGIONS.length; i++) {
+      if (REGIONS[i][0] === sf) return zh ? REGIONS[i][1] : REGIONS[i][2];
+    }
+    return sf.toUpperCase();
+  }
+  function storefrontFor(country) {
+    try {
+      var code = String(country || "").trim().toUpperCase();
+      if (!code) return "us";
+      if (SPECIAL[code]) return SPECIAL[code];
+      if (!/^[A-Z]{2}$/.test(code)) return "us";
+      return code.toLowerCase();
+    } catch (err) {
+      return "us";
+    }
+  }
+  function resolve(country) {
+    var sf = storefrontFor(country);
+    if (!ALLOW[sf]) return { sf: "us", switched: true };
+    return { sf: sf, switched: false };
+  }
+  function appUrl(sf) {
+    return "https://apps.apple.com/" + sf + "/app/o2magic/id" + APP_ID;
+  }
+  function showFallback(url) {
+    fallback.hidden = false;
+    fallbackLink.href = url;
+    fallbackLink.textContent = url;
+  }
+  function readSaved() {
+    try {
+      var value = localStorage.getItem(STORE_KEY) || "";
+      return ALLOW[value] ? value : "";
+    } catch (err) {
+      return "";
+    }
+  }
+  function writeSaved(sf) {
+    try { localStorage.setItem(STORE_KEY, sf); } catch (err) {}
+  }
+  function countryFromLanguage(lang) {
+    var parts = String(lang || "").split(/[-_]/);
+    if (parts.length < 2) return "";
+    var region = parts[parts.length - 1].toUpperCase();
+    if (!/^[A-Z]{2}$/.test(region)) return "";
+    if (region === String(parts[0] || "").toUpperCase()) return "";
+    return region;
+  }
+  function countryFromNavigator() {
+    var list = [];
+    if (navigator.languages && navigator.languages.length) {
+      for (var i = 0; i < navigator.languages.length; i++) list.push(navigator.languages[i]);
+    }
+    if (navigator.language) list.push(navigator.language);
+    for (var j = 0; j < list.length; j++) {
+      var found = countryFromLanguage(list[j]);
+      if (found) return found;
+    }
+    return "";
+  }
+  function apply(sf, switched) {
+    var store = ALLOW[sf] ? sf : "us";
+    currentUrl = appUrl(store);
+    iosLink.href = currentUrl;
+    fallbackLink.href = currentUrl;
+    regionName.textContent = regionLabel(store);
+    regionSelect.value = store;
+    regionNote.hidden = !switched;
+    say("badge", t("免费下载 · ", "Free download · ") + regionLabel(store));
+  }
+  function go(url) {
+    try {
+      location.href = url;
+    } catch (err) {
+      showFallback(url);
+      return;
+    }
+    window.setTimeout(function () {
+      if (!document.hidden) showFallback(url);
+    }, 1200);
+  }
+  function scheduleRedirect() {
+    if (redirected || redirectTimer || !isIOS || isWeChat) return;
+    redirectTimer = window.setTimeout(function () {
+      redirectTimer = 0;
+      redirected = true;
+      go(currentUrl);
+    }, 350);
+  }
+  function getJson(url, ms, done) {
+    var finished = false;
+    function finish(data) {
+      if (finished) return;
+      finished = true;
+      done(data);
+    }
+    var timer = window.setTimeout(function () { finish(null); }, ms);
+    try {
+      var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+      if (ctrl) window.setTimeout(function () { try { ctrl.abort(); } catch (err) {} }, ms);
+      fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(function (response) {
+        if (!response.ok) throw new Error("bad");
+        return response.json();
+      }).then(function (data) {
+        window.clearTimeout(timer);
+        finish(data);
+      }).catch(function () {
+        window.clearTimeout(timer);
+        finish(null);
+      });
+    } catch (err) {
+      window.clearTimeout(timer);
+      finish(null);
+    }
+  }
+  function locate(done) {
+    var started = Date.now();
+    getJson("https://ipapi.co/json/", 2000, function (data) {
+      var country = data && (data.country || data.country_code);
+      if (country) { done(String(country)); return; }
+      var left = 2000 - (Date.now() - started);
+      if (left < 150) { done(""); return; }
+      getJson("https://ipinfo.io/json", left, function (data2) {
+        done(data2 && data2.country ? String(data2.country) : "");
+      });
+    });
   }
 
-  var iosHref = iosStore.href || "mailto:xuyun@macy-pan.com";
-  var androidDirect = !playStore.href || huawei;
-  var androidHref = androidDirect ? apk : playStore.href;
-  var iosFirst = device !== "android";
+  REGIONS.forEach(function (item) {
+    var option = document.createElement("option");
+    option.value = item[0];
+    option.textContent = zh ? item[1] : item[2];
+    regionSelect.appendChild(option);
+  });
+  if (isWeChat) mask.hidden = false;
+  if (isAndroid) androidBtn.classList.add("is-soon");
 
-  paint(iosLink, iosHref, iosFirst, iosFirst ? 0 : 1, "");
-  paint(androidLink, androidHref, !iosFirst, iosFirst ? 1 : 0, androidDirect ? "O2Magic.apk" : "");
-
-  if (device === "ios" && !iosStore.href) {
-    extra.hidden = false;
-    extra.innerHTML = t(
-      "<strong>iPhone：</strong>App Store 地址还未写好，这个按钮会打开邮箱。也可以先用安卓手机下载。",
-      "<strong>iPhone:</strong> The App Store link is not ready, so this button opens email. An Android phone can download the package."
-    );
-  } else if (device === "android" && androidDirect && playStore.href && huawei) {
-    extra.hidden = false;
-    extra.innerHTML = t(
-      "<strong>这台手机</strong>请直接安装本站的安装包。也可以打开 <a href=\"" + playStore.href + "\">Google Play</a>。",
-      "<strong>This phone</strong> should install the package from this site. <a href=\"" + playStore.href + "\">Google Play</a> is also listed."
-    );
-  } else if (device === "android" && playStore.href) {
-    extra.hidden = false;
-    extra.innerHTML = t(
-      "没有 Google Play 时，<a href=\"" + apk + "\" download=\"O2Magic.apk\">下载 Android 安装包</a>。版本日期 2026-11-06。",
-      "If this phone has no Google Play, <a href=\"" + apk + "\" download=\"O2Magic.apk\">download the Android package</a>. Package date 2026-11-06."
-    );
-  }
-
-  if (inApp) document.getElementById("tip-open").setAttribute("data-emphasis", "true");
-  if (device === "desktop") document.body.classList.add("is-desktop", "show-label");
-
-  showLabel.addEventListener("click", function () {
+  iosLink.addEventListener("click", function (event) {
+    if (isWeChat) {
+      event.preventDefault();
+      mask.hidden = false;
+      return;
+    }
+    if (!isIOS) return;
+    event.preventDefault();
+    var httpsUrl = currentUrl;
+    var timer = 0;
+    function clearWatch() {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onHide);
+    }
+    function onHide() {
+      if (document.hidden) clearWatch();
+    }
+    try {
+      document.addEventListener("visibilitychange", onHide);
+      timer = window.setTimeout(function () {
+        document.removeEventListener("visibilitychange", onHide);
+        if (!document.hidden) go(httpsUrl);
+      }, 800);
+      location.href = "itms-apps://apps.apple.com/app/id" + APP_ID;
+    } catch (err) {
+      clearWatch();
+      showFallback(httpsUrl);
+    }
+  });
+  androidBtn.addEventListener("click", function () {
+    androidBtn.textContent = t("Android 版即将上线", "Android version coming soon");
+  });
+  regionSelect.addEventListener("change", function () {
+    var sf = regionSelect.value;
+    if (!ALLOW[sf]) return;
+    writeSaved(sf);
+    apply(sf, false);
+    scheduleRedirect();
+  });
+  document.getElementById("show-label").addEventListener("click", function () {
     var open = document.body.classList.toggle("show-label");
-    showLabel.setAttribute("aria-expanded", open ? "true" : "false");
+    this.setAttribute("aria-expanded", open ? "true" : "false");
     say("show-label", open ? t("收起标签", "Hide the label") : t("打印产品标签", "Print the product label"));
   });
+
+  var saved = readSaved();
+  if (saved) {
+    apply(saved, false);
+    scheduleRedirect();
+  } else {
+    var guessed = resolve(countryFromNavigator() || "CN");
+    apply(guessed.sf, guessed.switched);
+    locate(function (country) {
+      if (readSaved()) {
+        scheduleRedirect();
+        return;
+      }
+      var result = resolve(country || countryFromNavigator() || "CN");
+      apply(result.sf, result.switched);
+      scheduleRedirect();
+    });
+  }
 })();
 </script>
 </body>
